@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 const MAIN_NAV_ITEMS = [
   { icon: '📊', label: 'Dashboard', href: '/admin' },
   { icon: '🙋', label: 'Volunteers', href: '/admin/volunteers' },
+  { icon: '🗳️', label: 'Party Agents', href: '/admin/agents' },
   { icon: '🏛️', label: 'Support Groups', href: '/admin/support-groups' },
   { icon: '💰', label: 'Donations', href: '/admin/donations' },
   { icon: '💬', label: 'Feedback', href: '/admin/feedback' },
@@ -57,8 +58,11 @@ export function AppSidebar() {
 
   const handleNavClick = () => setOpenMobile(false)
 
-  const renderNavLink = (item: any) => {
-    const active = pathname === item.href
+  const renderNavLink = (item: { icon: string; label: string; href: string }) => {
+    const active =
+      item.href === '/admin' || item.href === '/admin/academy'
+        ? pathname === item.href
+        : pathname === item.href || pathname.startsWith(`${item.href}/`)
     return (
       <Link
         key={item.href}
