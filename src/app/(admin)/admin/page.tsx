@@ -14,6 +14,8 @@ interface Stats {
   pendingDiaspora: number
   maiListensTotal: number
   maiListensUnread: number
+  partyAgents?: number
+  verifiedPartyAgents?: number
 }
 
 interface RecentVolunteer {
@@ -50,6 +52,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats>({
     volunteers: 0, donations: 0, feedback: 0, pendingVolunteers: 0,
     diasporaMembers: 0, pendingDiaspora: 0, maiListensTotal: 0, maiListensUnread: 0,
+    partyAgents: 0, verifiedPartyAgents: 0,
   })
   const [recentVolunteers, setRecentVolunteers] = useState<RecentVolunteer[]>([])
   const [recentDiaspora, setRecentDiaspora] = useState<RecentDiaspora[]>([])
@@ -72,6 +75,7 @@ export default function AdminDashboard() {
 
   const STAT_CARDS = [
     { label: 'Total Volunteers',    value: stats.volunteers,        icon: '🙋',  color: 'bg-[#01381d]',  href: '/admin/volunteers' },
+    { label: 'Party Agents',        value: stats.partyAgents ?? 0,  icon: '🗳️', color: 'bg-[#f97316]',  href: '/admin/agents' },
     { label: 'Total Donations',     value: stats.donations,         icon: '💰',  color: 'bg-[#015b2d]',  href: '/admin/donations' },
     { label: 'Feedback Received',   value: stats.feedback,          icon: '💬',  color: 'bg-[#01381d]',  href: '/admin/feedback' },
     { label: 'Diaspora Members',    value: stats.diasporaMembers,   icon: '🌍',  color: 'bg-[#01381d]',  href: '/admin/diaspora' },
